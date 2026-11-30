@@ -24,18 +24,6 @@ namespace MotoVerse.Camera
         private float _currentYawDeg;
         private float _currentApexYawDeg;
         private bool _initialized;
-        private float _lastDt;
-        private int _lateUpdateCount;
-        private float _lastLeanRead;
-        private float _lastRollScale;
-
-        public float DebugRollDeg => _currentRollDeg;
-        public float DebugFovDeg => _currentFov;
-        public float DebugLastDt => _lastDt;
-        public int DebugLateUpdateCount => _lateUpdateCount;
-        public float DebugLastLean => _lastLeanRead;
-        public float DebugRollScale => _lastRollScale;
-        public int DebugPhysicsId => (_physicsState as MonoBehaviour)?.GetInstanceID() ?? -1;
 
         private void Awake()
         {
@@ -102,8 +90,6 @@ namespace MotoVerse.Camera
             }
 
             float dt = Time.deltaTime;
-            _lastDt = dt;
-            _lateUpdateCount++;
             BikeTelemetrySnapshot snap = _physicsState.Current;
 
             // Smooth yaw tracking + corner apex look-ahead
@@ -127,8 +113,6 @@ namespace MotoVerse.Camera
                 Quaternion.Euler(0f, _currentYawDeg + _currentApexYawDeg, 0f));
 
             // Clamped anti-nausea horizon roll via Cinemachine Lens.Dutch
-            _lastLeanRead = snap.LeanAngleDeg;
-            _lastRollScale = config.rollFollowScale;
             float rawRoll = config.rollFollowScale * snap.LeanAngleDeg;
             float clampedRoll = Mathf.Clamp(rawRoll, -config.maxHorizonRollDeg, config.maxHorizonRollDeg);
             float rollAlpha = 1f - Mathf.Exp(-dt / Mathf.Max(config.rollSmoothingSec, 0.01f));

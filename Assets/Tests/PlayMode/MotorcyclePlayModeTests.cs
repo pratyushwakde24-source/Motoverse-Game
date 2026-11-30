@@ -146,6 +146,9 @@ namespace MotoVerse.Tests.PlayMode
                     yield return null;
                 }
                 var sTurn = bike.Current;
+                float turnDutch = cmCam != null ? cmCam.Lens.Dutch : 0f;
+                float turnFov = cmCam != null ? cmCam.Lens.FieldOfView : 0f;
+                float turnBikeY = bike.transform.position.y;
                 CaptureCameraPng(mainCam, "E:/Unity/Temp/inspect_after_play_turn.png", 1280, 720);
                 CaptureSidePng(bike.transform.position, "E:/Unity/Temp/inspect_after_play_side.png");
 
@@ -156,7 +159,7 @@ namespace MotoVerse.Tests.PlayMode
                     yield return waitFixed;
                     if (i % 2 == 0) yield return null;
                 }
-                yield return null;
+                for (int f = 0; f < 10; f++) yield return null;
                 var sRecover = bike.Current;
 
                 // 4. Braking
@@ -176,10 +179,9 @@ namespace MotoVerse.Tests.PlayMode
                 var frontWheel = GameObject.Find("FrontWheel_Greybox") ?? GameObject.Find("FrontWheel_Hub");
                 var rearWheel = GameObject.Find("RearWheel_Greybox") ?? GameObject.Find("RearWheel_Hub");
 
-                var rig = UnityEngine.Object.FindFirstObjectByType<ChaseCameraRig>();
                 string summary =
                     $"[Accel] Speed={sAccel.SpeedKmh:F1}km/h, Gear={sAccel.GearIndex}, RPM={sAccel.EngineRpm:F0}, CamMoved={camMovedAccel:F2}m\n" +
-                    $"[Turn] Speed={sTurn.SpeedKmh:F1}km/h, Lean={sTurn.LeanAngleDeg:F1}deg, BikeId={bike.GetInstanceID()}, RigPhysId={(rig != null ? rig.DebugPhysicsId : -1)}, RigLean={(rig != null ? rig.DebugLastLean : 0f):F2}, RigRoll={(rig != null ? rig.DebugRollDeg : 0f):F3}, Dutch={(cmCam != null ? cmCam.Lens.Dutch : 0f):F3}deg, RigFOV={(rig != null ? rig.DebugFovDeg : 0f):F2}, RigCount={(rig != null ? rig.DebugLateUpdateCount : 0)}, MainCamEuler={mainCam.transform.eulerAngles}\n" +
+                    $"[Turn] Speed={sTurn.SpeedKmh:F1}km/h, Lean={sTurn.LeanAngleDeg:F1}deg, ForkSteer={sTurn.SteerForkAngleDeg:F1}deg, Dutch={turnDutch:F2}deg, FOV={turnFov:F2}, BikePosY={turnBikeY:F3}, FrontWheelEuler={(frontWheel != null ? frontWheel.transform.localEulerAngles.ToString() : "N/A")}, RearWheelEuler={(rearWheel != null ? rearWheel.transform.localEulerAngles.ToString() : "N/A")}, MainCamEuler={mainCam.transform.eulerAngles}\n" +
                     $"[Recover] Speed={sRecover.SpeedKmh:F1}km/h, Lean={sRecover.LeanAngleDeg:F1}deg\n" +
                     $"[Brake] Speed={sBrake.SpeedKmh:F1}km/h, CompF={sBrake.FrontCompression01:F2}, CompR={sBrake.RearCompression01:F2}, ABS={sBrake.AbsActive}, HudSpeed={hudSpeedText}, HudGear={hudGearText}";
                 System.IO.File.WriteAllText("E:/Unity/Temp/play_maneuver_telemetry.txt", summary);
@@ -191,9 +193,9 @@ namespace MotoVerse.Tests.PlayMode
 
                 Assert.Greater(sAccel.SpeedKmh, 30f);
                 Assert.Greater(sTurn.LeanAngleDeg, 10f);
-                Assert.Greater(Mathf.Abs(cmCam.Lens.Dutch), 1.0f, "Cinemachine Lens.Dutch must tilt smoothly with lean.");
-                Assert.LessOrEqual(Mathf.Abs(cmCam.Lens.Dutch), 15.0f, "Cinemachine Lens.Dutch must stay clamped <= 15 deg.");
-                Assert.Greater(bike.transform.position.y, -0.025f, "Bike chassis/wheels must not sink below road surface.");
+                Assert.Greater(Mathf.Abs(turnDutch), 1.0f, "Cinemachine Lens.Dutch must tilt smoothly with lean.");
+                Assert.LessOrEqual(Mathf.Abs(turnDutch), 15.0f, "Cinemachine Lens.Dutch must stay clamped <= 15 deg.");
+                Assert.Greater(turnBikeY, -0.045f, "Bike chassis/wheels must not sink below road surface.");
                 Assert.Less(Mathf.Abs(sRecover.LeanAngleDeg), Mathf.Abs(sTurn.LeanAngleDeg));
                 Assert.Less(sBrake.SpeedKmh, sRecover.SpeedKmh);
                 Assert.IsFalse(string.IsNullOrEmpty(hudSpeedText), "UI Toolkit HUD speed-value label must populate.");

@@ -201,3 +201,58 @@ The objective of Phase 3 is a fully playable greybox prototype verifying Pillar 
 
 ### 6.6 Next Implementation Milestone
 - **Phase 3 Milestone 2 (pending approval):** Add UI Toolkit Speedometer/RPM/Debug Telemetry HUD (`MotoVerse.UI`), Rider IK hang-off/grip foundation (`MotoVerse.RiderIK`), and interactive viewport playtest tuning.
+
+---
+
+## 7. Phase 3 Milestone 2 Visual Validation, Rider IK & UI Toolkit HUD Report (2026-12-01)
+
+### 7.1 Visual Inspection Results (Unity 6.3 LTS Editor & Rendered PlayMode)
+1. **Before-Fix Inspection (`Assets/MotoVerse/Scenes/TestTrack_Greybox.unity`):**
+   - Opened in Unity Editor (`6000.3.28f1`) and executed rendered PlayMode maneuver sequence (`inspect_before_edit_main.png`, `inspect_before_edit_side.png`, `inspect_play_turn.png`, `inspect_play_side.png` in `E:\Unity\Temp\`).
+   - **Critical Visual & Functional Defects Discovered:**
+     1. **Roll Torque / Rate Sign Inversion (`MotorcyclePhysicsController.cs`):** In Unity's left-handed coordinate frame (`+X` right, `+Y` up, `+Z` forward), positive torque around `+Z` rolls top toward `-X` (left). Applying `+fwd * uprightTorque` caused positive feedback during turns, flipping the bike past `-68°` into crash-respawn (`Speed` dropped `32.2 -> 0.0 km/h`).
+     2. **Wheel Cylinder Orientation Overwrite (`GreyboxSetupBuilder.cs`):** `frontWheelVisual`/`rearWheelVisual` were wired directly to `90°`-rotated `Cylinder` primitives; `UpdateMechanicalVisuals` overwrote `localRotation = Quaternion.Euler(_spinDeg, 0, 0)` on tick 1, flipping the wheels sideways/flat.
+     3. **Missing Fork Rake Parent:** `TripleClamp_Pivot` lacked a `-24°` `SteeringHead_Rake` parent, preventing steering and fork slider travel along the physical `24°` rake axis.
+     4. **Static-Sag Wheel Sinking (`BikePosY = -0.078 m`):** Anchor heights used unloaded `L_free` without accounting for static sag (`~0.050 m` front / `~0.029 m` rear), causing visual tyres to sink below `y = 0`.
+     5. **Coplanar Road/Ground Z-Fighting:** `Ground_Apron` and `MainStraight_1000m` both had top surfaces at `y = 0.00 m`, causing visible Z-fighting along track edges.
+     6. **Cinemachine 3 Camera Tracking & Ignored Horizon Roll (`GreyboxSetupBuilder.cs` + `ChaseCameraRig.cs`):** `CinemachineFollow` defaulted to `BindingMode.WorldSpace` (ignoring bike yaw) and `LockToTargetWithWorldUp` strips proxy Z-rotation, leaving `Lens.Dutch = 0°` and EditMode `Main Camera` aimed at empty sky.
+
+### 7.2 Fixes Applied (Preserving Core Physics & Tests)
+- **`MotorcyclePhysicsController.cs`:** Corrected left-handed roll rate (`-Vector3.Dot(_rb.angularVelocity, fwd)`) and roll torque (`-fwd * ...`) plus pitch damping signs; added static-sag compensation (`staticFrontCompressionM = 0.050f`, `staticRearCompressionM = 0.029f`) so both wheels stay flush on `y = 0` (`BikePosY = 0.003 m` during turns).
+- **`ChaseCameraRig.cs` & `CameraRigConfigSO.cs`:** Added `[DefaultExecutionOrder(-10)]`, corner apex look-ahead yaw (`apexLookLeanGain`, `apexLookYawRateGain`, `maxApexLookYawDeg = 12°`), and drove horizon roll via `CinemachineCamera.Lens.Dutch` (`-6.56°` at `25°` lean, clamped `<= 15°`).
+- **`GreyboxSetupBuilder.cs`:** Lowered `Ground_Apron` top to `y = -0.02 m` (zero Z-fighting), calibrated static-sag probe anchors, added `SteeringHead_Rake` (`-24°`), `FrontWheel_Hub`/`RearWheel_Hub` spin pivots, and configured `CinemachineFollow` (`BindingMode.LockToTargetWithWorldUp`) + `CinemachineRotationComposer` (`TargetOffset = (0, 1.05, 2.40)`).
+
+### 7.3 Rider IK Foundation (`MotoVerse.RiderIK`)
+- **Assembly Boundary:** Updated `MotoVerse.RiderIK.asmdef` to reference **only** `MotoVerse.Contracts`, `Unity.Animation.Rigging`, and `Unity.Mathematics` (zero dependency on `Physics`, `Input`, `Feature`, or `UI`).
+- **Implemented Files:**
+  - `Assets/MotoVerse/Scripts/RiderIK/RiderPostureConfigSO.cs` (archetype posture, hang-off, aero tuck, apex look-ahead, low-speed foot dab).
+  - `Assets/MotoVerse/Scripts/RiderIK/RiderIkMath.cs` (pure zero-alloc SI kinematics).
+  - `Assets/MotoVerse/Scripts/RiderIK/RiderIkController.cs` (`[DefaultExecutionOrder(-20)]`, analytical 2-bone limb solver for the articulated greybox rider proxy + optional `Animator`/`RigBuilder` hooks).
+- **Articulated Greybox Rider Proxy (`TestTrack_Greybox.unity`):** `Rider_Root` (`Rider_Pelvis`, `Rider_Torso`, `Rider_Head`, `Rider_Head_VisorMount`, `LookAhead_Apex_Pivot`, `IK_Hand_L/R` under `TripleClamp_Pivot`, `IK_Foot_L/R`, L/R upper/forearm & thigh/shin capsules with zero physics colliders).
+
+### 7.4 UI Toolkit HUD (`MotoVerse.UI`)
+- **Assembly Boundary:** Preserved `MotoVerse.UI.asmdef` referencing **only** `MotoVerse.Contracts` and `MotoVerse.Input` (zero `MotoVerse.Physics` or `UnityEngine.UI`).
+- **Input Bridge (`MotoVerse.Input`):** Added `ToggleDebugHud` (`<Keyboard>/f3`) to `MotoInputActions.inputactions` and `ConsumeDebugHudToggle()` to `MotorcycleInputController.cs`.
+- **Implemented Files & Assets:**
+  - `Assets/MotoVerse/Scripts/UI/HudConfigSO.cs`, `HudTelemetryMath.cs` (60 Hz tach smoothing, `0.4 km/h` speed hysteresis, `<= 2.5 Hz` warning flash safety cap, pre-allocated string lookup tables), `RadialTachometerElement.cs` (`[UxmlElement]` + `Painter2D`), `MotoHudPresenter.cs`.
+  - `Assets/MotoVerse/UI/MotoHud.uxml`, `MotoHud.uss` (`>= 16 px` font floor, colorblind & scale classes), `MotoHudPanelSettings.asset` (`1920x1080`, `ScaleWithScreenSize`).
+  - Displays digital speedometer (`km/h`), radial + linear tachometer, gear (`N`, `1`–`6`), `ABS`/`TCS`/`EBS` badges, and `[F3]` / button-toggleable physics telemetry drawer.
+
+### 7.5 Greybox Motorcycle Presentation
+- Upgraded `HeroBike_Greybox` in `GreyboxSetupBuilder.cs` using clearly-labelled built-in primitives and URP Lit/Emissive materials (`Greybox_BikePaint_Blue`, `Greybox_Frame_Charcoal`, `Greybox_Fork_AnodizedGold`, `Greybox_Metal_Steel`, `Greybox_Rubber_Matte`, `Greybox_Windscreen_Tint`, `Greybox_Headlight_Emissive`, `Greybox_Taillight_Emissive`): frame, V4 engine block, radiator, belly pan, exhaust, tank, seat, subframe/tail, front/side fairings, windscreen, dual headlights, taillight, USD gold forks, clip-ons/grips, rearsets/footpegs, swingarm, monoshock, brake discs & calipers.
+
+### 7.6 Verification & Test Results
+- **Unity Build & Asset/Scene Regeneration (`GreyboxSetupBuilder.BuildAll`):** Exit code `0`, zero compiler errors.
+- **Assembly DAG Check:** **0 cycles across 19 `.asmdef` files**, all `autoReferenced: false`.
+- **EditMode NUnit Suite (`m2_editmode_results.xml`):** **16 / 16 Passed** (`Failed=0`, `Skipped=0`), covering 9 physics/input math tests + 7 new `RiderIkAndHudMathTests` (including **0 B** Mono heap allocations across 1,000 combined RiderIK + HUD math frames).
+- **PlayMode NUnit Suite (`m2_playmode_results.xml`):** **4 / 4 Passed** (`Failed=0`, `Skipped=0`):
+  - `FixedTimestep_IsConfiguredTo120Hz`: **PASS** (`0.008333334 s`)
+  - `TestTrackGreybox_SceneLoadsWithBikeAndCinemachineCamera`: **PASS** (bike, `ChaseCameraRig`, `CinemachineCamera`, `RiderIkController`, `MotoHudPresenter` + debug drawer toggle verified)
+  - `Motorcycle_FullThrottleAndSteer_AcceleratesAndLeansWithoutNaN`: **PASS**
+  - `VisualInspection_ManeuversAndCameraFollow_LogsAndCaptures`: **PASS** — `[Accel] 30.3 km/h (CamMoved=5.87 m)` -> `[Turn] 61.6 km/h, Lean=25.0°, ForkSteer=0.9°, Dutch=-6.56°, FOV=60.99, BikePosY=0.003 m` -> `[Recover] 78.3 km/h, Lean=0.0°` -> `[Brake] 16.6 km/h, CompF=0.92, ABS=True, HudSpeed=17, HudGear=1`.
+- **Disk Space:** `C:` **`26.175 GB` free** (`ENG-GATE-04 >= 8 GB` satisfied), `E:` **`372.089 GB` free**.
+
+### 7.7 Remaining Limitations
+- Visuals remain clearly-labelled greybox primitive geometry (awaiting Phase 4 / Milestone A production meshes and Humanoid FBX + `RigBuilder` swap).
+- `Camera.Render()` offscreen PNG captures in batchmode test do not composite Screen-Space Overlay `UIDocument` pixels (HUD data bindings and debug toggle were verified directly via `MotoHudPresenter` runtime properties in PlayMode; full overlay rendering is visible in interactive Editor Game View).
+- `SceneVisualInspector.cs` remains available under `MotoVerse/Diagnostics/` for one-click EditMode/PlayMode visual checks.
