@@ -9,11 +9,13 @@
                        "MotoVerse.RiderIK",
                        "MotoVerse.UI",
                        "MotoVerse.World",
+                       "MotoVerse.Rendering",
                        "MotoVerse.Garage",
                        "Unity.Addressables.Editor",
                        "Unity.Splines.Editor",
                        "Unity.Cinemachine",
-                       "Unity.InputSystem"
+                       "Unity.InputSystem",
+                       "Unity.RenderPipelines.Universal.Runtime"
                    ],
     "includePlatforms":  [
                              "Editor"

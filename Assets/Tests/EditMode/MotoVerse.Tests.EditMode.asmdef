@@ -5,12 +5,19 @@
                        "MotoVerse.Contracts",
                        "MotoVerse.Input",
                        "MotoVerse.Physics",
+                       "MotoVerse.Camera",
                        "MotoVerse.RiderIK",
                        "MotoVerse.UI",
+                       "MotoVerse.World",
+                       "MotoVerse.Weather",
+                       "MotoVerse.Traffic",
+                       "MotoVerse.Audio",
+                       "MotoVerse.Rendering",
                        "MotoVerse.Economy",
                        "MotoVerse.Persistence",
                        "MotoVerse.Garage",
-                       "Unity.Mathematics"
+                       "Unity.Mathematics",
+                       "Unity.Collections"
                    ],
     "includePlatforms":  [
                              "Editor"

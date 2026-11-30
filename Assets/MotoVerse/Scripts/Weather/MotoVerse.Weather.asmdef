@@ -4,6 +4,7 @@
     "references":  [
                        "MotoVerse.Contracts",
                        "MotoVerse.World",
+                       "Unity.Mathematics",
                        "Unity.RenderPipelines.Universal.Runtime"
                    ],
     "includePlatforms":  [
