@@ -1,0 +1,31 @@
+{
+    "name":  "MotoVerse.Garage",
+    "rootNamespace":  "MotoVerse.Garage",
+    "references":  [
+                       "MotoVerse.Contracts",
+                       "MotoVerse.Physics",
+                       "MotoVerse.Economy",
+                       "MotoVerse.Persistence",
+                       "Unity.Addressables",
+                       "Unity.ResourceManager"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  false,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}

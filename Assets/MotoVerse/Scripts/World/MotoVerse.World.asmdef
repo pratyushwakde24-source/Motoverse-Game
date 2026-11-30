@@ -1,0 +1,30 @@
+{
+    "name":  "MotoVerse.World",
+    "rootNamespace":  "MotoVerse.World",
+    "references":  [
+                       "MotoVerse.Contracts",
+                       "Unity.Addressables",
+                       "Unity.ResourceManager",
+                       "Unity.Splines",
+                       "Unity.Mathematics"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  false,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}

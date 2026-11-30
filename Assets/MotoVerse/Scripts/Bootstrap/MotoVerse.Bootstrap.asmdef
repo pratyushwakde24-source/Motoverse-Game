@@ -1,0 +1,41 @@
+{
+    "name":  "MotoVerse.Bootstrap",
+    "rootNamespace":  "MotoVerse.Bootstrap",
+    "references":  [
+                       "MotoVerse.Contracts",
+                       "MotoVerse.Input",
+                       "MotoVerse.Persistence",
+                       "MotoVerse.World",
+                       "MotoVerse.Physics",
+                       "MotoVerse.Weather",
+                       "MotoVerse.Traffic",
+                       "MotoVerse.Missions",
+                       "MotoVerse.Economy",
+                       "MotoVerse.Garage",
+                       "MotoVerse.Rendering",
+                       "MotoVerse.Camera",
+                       "MotoVerse.RiderIK",
+                       "MotoVerse.Audio",
+                       "MotoVerse.UI",
+                       "Unity.Addressables"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  false,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}

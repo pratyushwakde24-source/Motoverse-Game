@@ -1,0 +1,29 @@
+{
+    "name":  "MotoVerse.Audio",
+    "rootNamespace":  "MotoVerse.Audio",
+    "references":  [
+                       "MotoVerse.Contracts",
+                       "MotoVerse.Physics",
+                       "MotoVerse.World",
+                       "MotoVerse.Weather"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  false,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}

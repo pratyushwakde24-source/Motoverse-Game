@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb34a018449e8ea45a5b9ec134ae32f6, type: 3}
+  m_Name: BikeChassisConfigSO
+  m_EditorClassIdentifier: MotoVerse.Physics::MotoVerse.Physics.BikeChassisConfigSO
+  massKg: 270
+  wheelbaseM: 1.44
+  rearAxleToComM: 0.75
+  comHeightM: 0.58
+  tuckComDropFraction: 0.12
+  rollInertiaKgM2: 28
+  pitchInertiaKgM2: 55
+  yawInertiaKgM2: 62
+  pitchDampingNmSPerRad: 180
+  frontTyreRadiusM: 0.3
+  rearTyreRadiusM: 0.31
+  tyreCrownRadiusM: 0.11
+  frontRakeDeg: 24
+  rearStrutAngleDeg: 0
+  maxLeanDeg: 45
+  crashLeanDeg: 68
+  crashWheelieDeg: 72
+  crashEndoDeg: 60
+  standstillSpeedMs: 0.8
+  csBlendSpeedLowMs: 3
+  csBlendSpeedHighMs: 10
+  fullLeanSpeedMs: 12
+  maxSteerLockLowDeg: 28
+  maxSteerLockHighDeg: 8
+  countersteerP: 0.18
+  countersteerD: 0.04
+  steadyStateSteerGain: 0.12
+  countersteerRollTorqueGain: 42
+  wetLeanReduction: 0.22
+  respawnTimerSec: 1.8
+  aeroAirDensity: 1.225
+  aeroCdAUpright: 0.42
+  aeroCdATucked: 0.31
+  wallFrictionMu: 0.45

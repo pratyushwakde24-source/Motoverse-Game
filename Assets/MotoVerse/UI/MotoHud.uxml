@@ -1,0 +1,72 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:mv="MotoVerse.UI">
+    <Style src="project://database/Assets/MotoVerse/UI/MotoHud.uss" />
+
+    <ui:VisualElement name="hud-root" class="hud-root hud-scale-100 cb-none" picking-mode="Ignore">
+
+        <ui:VisualElement name="top-left-cluster" class="top-left-cluster" picking-mode="Ignore">
+            <ui:Button name="debug-toggle-btn" class="debug-toggle-btn" focusable="true" />
+
+            <ui:VisualElement name="debug-panel" class="debug-panel debug-panel--hidden" picking-mode="Ignore">
+                <ui:Label name="dbg-title" class="dbg-title" />
+                <ui:VisualElement class="dbg-row" picking-mode="Ignore">
+                    <ui:Label name="dbg-lean-key" class="dbg-key" />
+                    <ui:Label name="dbg-lean-val" class="dbg-val" />
+                </ui:VisualElement>
+                <ui:VisualElement class="dbg-row" picking-mode="Ignore">
+                    <ui:Label name="dbg-target-lean-key" class="dbg-key" />
+                    <ui:Label name="dbg-target-lean-val" class="dbg-val" />
+                </ui:VisualElement>
+                <ui:VisualElement class="dbg-row" picking-mode="Ignore">
+                    <ui:Label name="dbg-slip-key" class="dbg-key" />
+                    <ui:Label name="dbg-slip-val" class="dbg-val" />
+                </ui:VisualElement>
+                <ui:VisualElement class="dbg-row" picking-mode="Ignore">
+                    <ui:Label name="dbg-susp-key" class="dbg-key" />
+                    <ui:Label name="dbg-susp-val" class="dbg-val" />
+                </ui:VisualElement>
+                <ui:VisualElement class="dbg-row" picking-mode="Ignore">
+                    <ui:Label name="dbg-fz-key" class="dbg-key" />
+                    <ui:Label name="dbg-fz-val" class="dbg-val" />
+                </ui:VisualElement>
+                <ui:VisualElement name="dbg-state-badges" class="dbg-state-badges" picking-mode="Ignore">
+                    <ui:Label name="dbg-grounded-badge" class="dbg-state-pill" />
+                    <ui:Label name="dbg-wheelie-badge" class="dbg-state-pill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="telemetry-cluster" class="telemetry-cluster" picking-mode="Ignore">
+            <ui:VisualElement name="tach-container" class="tach-container" picking-mode="Ignore">
+                <mv:RadialTachometerElement name="tach-arc" class="tach-arc" picking-mode="Ignore" />
+
+                <ui:VisualElement name="tach-center" class="tach-center" picking-mode="Ignore">
+                    <ui:VisualElement class="speed-row" picking-mode="Ignore">
+                        <ui:Label name="speed-value" class="speed-value" />
+                        <ui:Label name="speed-unit" class="speed-unit" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="gear-rpm-row" picking-mode="Ignore">
+                        <ui:Label name="gear-value" class="gear-value" />
+                        <ui:Label name="shift-up-glyph" class="shift-up-glyph shift-up-glyph--hidden" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="rpm-numeric-row" picking-mode="Ignore">
+                        <ui:Label name="rpm-value" class="rpm-value" />
+                        <ui:Label name="rpm-unit" class="rpm-unit" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="rpm-bar-track" class="rpm-bar-track" picking-mode="Ignore">
+                <ui:VisualElement name="rpm-bar-fill" class="rpm-bar-fill" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="assist-row" class="assist-row" picking-mode="Ignore">
+                <ui:Label name="badge-abs" class="assist-pill assist-pill--armed" />
+                <ui:Label name="badge-tcs" class="assist-pill assist-pill--armed" />
+                <ui:Label name="badge-ebs" class="assist-pill assist-pill--armed" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

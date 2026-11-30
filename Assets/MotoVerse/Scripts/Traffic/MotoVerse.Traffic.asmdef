@@ -1,0 +1,32 @@
+{
+    "name":  "MotoVerse.Traffic",
+    "rootNamespace":  "MotoVerse.Traffic",
+    "references":  [
+                       "MotoVerse.Contracts",
+                       "MotoVerse.World",
+                       "MotoVerse.Physics",
+                       "Unity.Burst",
+                       "Unity.Mathematics",
+                       "Unity.Splines",
+                       "Unity.Collections"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  false,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}

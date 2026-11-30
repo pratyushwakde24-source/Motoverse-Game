@@ -1,0 +1,49 @@
+{
+    "name": "MotoInputActions",
+    "maps": [
+        {
+            "name": "Riding",
+            "id": "6e2f91b0-4f7c-4f88-a76f-7f95a1e90101",
+            "actions": [
+                { "name": "Steer", "type": "Value", "id": "6e2f91b0-4f7c-4f88-a76f-00000000a101", "expectedControlType": "Axis", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "Throttle", "type": "Value", "id": "6e2f91b0-4f7c-4f88-a76f-00000000a102", "expectedControlType": "Axis", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "FrontBrake", "type": "Value", "id": "6e2f91b0-4f7c-4f88-a76f-00000000a103", "expectedControlType": "Axis", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "RearBrake", "type": "Value", "id": "6e2f91b0-4f7c-4f88-a76f-00000000a104", "expectedControlType": "Axis", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "Clutch", "type": "Value", "id": "6e2f91b0-4f7c-4f88-a76f-00000000a105", "expectedControlType": "Axis", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "ShiftUp", "type": "Button", "id": "6e2f91b0-4f7c-4f88-a76f-00000000a106", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "ShiftDown", "type": "Button", "id": "6e2f91b0-4f7c-4f88-a76f-00000000a107", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "RiderTuck", "type": "Button", "id": "6e2f91b0-4f7c-4f88-a76f-00000000a108", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "CameraSwitch", "type": "Button", "id": "6e2f91b0-4f7c-4f88-a76f-00000000a109", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "LookBack", "type": "Button", "id": "6e2f91b0-4f7c-4f88-a76f-00000000a110", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "RespawnReset", "type": "Button", "id": "6e2f91b0-4f7c-4f88-a76f-00000000a111", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "ToggleDebugHud", "type": "Button", "id": "6e2f91b0-4f7c-4f88-a76f-00000000a112", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false }
+            ],
+            "bindings": [
+                { "name": "AD", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b101", "path": "1DAxis", "interactions": "", "processors": "", "groups": "", "action": "Steer", "isComposite": true, "isPartOfComposite": false },
+                { "name": "negative", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b102", "path": "<Keyboard>/a", "interactions": "", "processors": "", "groups": "", "action": "Steer", "isComposite": false, "isPartOfComposite": true },
+                { "name": "positive", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b103", "path": "<Keyboard>/d", "interactions": "", "processors": "", "groups": "", "action": "Steer", "isComposite": false, "isPartOfComposite": true },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b104", "path": "<Gamepad>/leftStick/x", "interactions": "", "processors": "", "groups": "", "action": "Steer", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b105", "path": "<Keyboard>/w", "interactions": "", "processors": "", "groups": "", "action": "Throttle", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b106", "path": "<Gamepad>/rightTrigger", "interactions": "", "processors": "", "groups": "", "action": "Throttle", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b107", "path": "<Keyboard>/s", "interactions": "", "processors": "", "groups": "", "action": "FrontBrake", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b108", "path": "<Gamepad>/leftTrigger", "interactions": "", "processors": "", "groups": "", "action": "FrontBrake", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b109", "path": "<Keyboard>/space", "interactions": "", "processors": "", "groups": "", "action": "RearBrake", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b110", "path": "<Gamepad>/rightShoulder", "interactions": "", "processors": "", "groups": "", "action": "RearBrake", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b111", "path": "<Keyboard>/leftShift", "interactions": "", "processors": "", "groups": "", "action": "Clutch", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b112", "path": "<Gamepad>/leftShoulder", "interactions": "", "processors": "", "groups": "", "action": "Clutch", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b113", "path": "<Keyboard>/e", "interactions": "", "processors": "", "groups": "", "action": "ShiftUp", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b114", "path": "<Gamepad>/buttonSouth", "interactions": "", "processors": "", "groups": "", "action": "ShiftUp", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b115", "path": "<Keyboard>/q", "interactions": "", "processors": "", "groups": "", "action": "ShiftDown", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b116", "path": "<Gamepad>/buttonWest", "interactions": "", "processors": "", "groups": "", "action": "ShiftDown", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b117", "path": "<Keyboard>/c", "interactions": "", "processors": "", "groups": "", "action": "RiderTuck", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b118", "path": "<Gamepad>/leftStickPress", "interactions": "", "processors": "", "groups": "", "action": "RiderTuck", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b119", "path": "<Keyboard>/v", "interactions": "", "processors": "", "groups": "", "action": "CameraSwitch", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b120", "path": "<Gamepad>/dpad/up", "interactions": "", "processors": "", "groups": "", "action": "CameraSwitch", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b121", "path": "<Keyboard>/b", "interactions": "", "processors": "", "groups": "", "action": "LookBack", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b122", "path": "<Keyboard>/r", "interactions": "", "processors": "", "groups": "", "action": "RespawnReset", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "6e2f91b0-4f7c-4f88-a76f-00000000b123", "path": "<Keyboard>/f3", "interactions": "", "processors": "", "groups": "", "action": "ToggleDebugHud", "isComposite": false, "isPartOfComposite": false }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

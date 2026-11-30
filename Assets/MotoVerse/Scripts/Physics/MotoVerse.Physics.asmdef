@@ -1,0 +1,30 @@
+{
+    "name":  "MotoVerse.Physics",
+    "rootNamespace":  "MotoVerse.Physics",
+    "references":  [
+                       "MotoVerse.Contracts",
+                       "MotoVerse.Input",
+                       "MotoVerse.World",
+                       "Unity.Mathematics",
+                       "Unity.Burst"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  false,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}

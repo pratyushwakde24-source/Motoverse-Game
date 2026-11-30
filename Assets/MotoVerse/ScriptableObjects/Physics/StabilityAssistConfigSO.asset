@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66eeb5b7b09dc684698a5741b1d0ca82, type: 3}
+  m_Name: StabilityAssistConfigSO
+  m_EditorClassIdentifier: MotoVerse.Physics::MotoVerse.Physics.StabilityAssistConfigSO
+  rollDamp: 110
+  speedDampScale: 0.025
+  uprightReturn: 240
+  gyroGain: 160
+  gyroRefSpeedMs: 25
+  rearSlideThreshRad: 0.21
+  yawDampGain: 950
+  absSlipThreshold: -0.14
+  tcsSlipThreshold: 0.12
+  ebsSlipThreshold: -0.15
+  antiWheelieDeg: 18
+  antiStoppieRearLoadMinN: 180

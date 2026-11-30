@@ -1,0 +1,28 @@
+{
+    "name":  "MotoVerse.Weather",
+    "rootNamespace":  "MotoVerse.Weather",
+    "references":  [
+                       "MotoVerse.Contracts",
+                       "MotoVerse.World",
+                       "Unity.RenderPipelines.Universal.Runtime"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  false,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}

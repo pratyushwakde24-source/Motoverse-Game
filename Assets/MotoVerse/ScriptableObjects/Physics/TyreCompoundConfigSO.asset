@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00587243b9f8c93439c4a7976aa0c1ec, type: 3}
+  m_Name: TyreCompoundConfigSO
+  m_EditorClassIdentifier: MotoVerse.Physics::MotoVerse.Physics.TyreCompoundConfigSO
+  dryFrictionMu: 1.05
+  wetRetention: 0.74
+  hydroplaneSeverity: 0.25
+  hydroplaneOnsetSpeedMs: 22
+  nominalLoadN: 1350
+  loadSensitivity: 0.08
+  camberThrust: 0.75
+  bx: 12.5
+  cx: 1.65
+  ex: 0.65
+  by: 11.5
+  cy: 1.55
+  ey: 0.55

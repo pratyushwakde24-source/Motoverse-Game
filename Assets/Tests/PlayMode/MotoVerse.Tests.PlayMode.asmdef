@@ -1,0 +1,39 @@
+{
+    "name":  "MotoVerse.Tests.PlayMode",
+    "rootNamespace":  "MotoVerse.Tests.PlayMode",
+    "references":  [
+                       "MotoVerse.Contracts",
+                       "MotoVerse.Input",
+                       "MotoVerse.World",
+                       "MotoVerse.Physics",
+                       "MotoVerse.Camera",
+                       "MotoVerse.RiderIK",
+                       "MotoVerse.Traffic",
+                       "MotoVerse.UI",
+                       "MotoVerse.Bootstrap",
+                       "Unity.Cinemachine",
+                       "Unity.Mathematics"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  true,
+    "precompiledReferences":  [
+                                  "nunit.framework.dll"
+                              ],
+    "autoReferenced":  false,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false,
+    "optionalUnityReferences":  [
+                                    "TestAssemblies"
+                                ]
+}

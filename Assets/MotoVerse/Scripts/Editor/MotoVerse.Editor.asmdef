@@ -1,0 +1,37 @@
+{
+    "name":  "MotoVerse.Editor",
+    "rootNamespace":  "MotoVerse.Editor",
+    "references":  [
+                       "MotoVerse.Contracts",
+                       "MotoVerse.Input",
+                       "MotoVerse.Physics",
+                       "MotoVerse.Camera",
+                       "MotoVerse.RiderIK",
+                       "MotoVerse.UI",
+                       "MotoVerse.World",
+                       "MotoVerse.Garage",
+                       "Unity.Addressables.Editor",
+                       "Unity.Splines.Editor",
+                       "Unity.Cinemachine",
+                       "Unity.InputSystem"
+                   ],
+    "includePlatforms":  [
+                             "Editor"
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  false,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}

@@ -1,0 +1,31 @@
+{
+    "name":  "MotoVerse.Missions",
+    "rootNamespace":  "MotoVerse.Missions",
+    "references":  [
+                       "MotoVerse.Contracts",
+                       "MotoVerse.World",
+                       "MotoVerse.Physics",
+                       "MotoVerse.Traffic",
+                       "MotoVerse.Weather",
+                       "Unity.Splines"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  false,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}

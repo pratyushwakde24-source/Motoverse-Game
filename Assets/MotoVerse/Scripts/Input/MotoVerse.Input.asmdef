@@ -1,0 +1,28 @@
+{
+    "name":  "MotoVerse.Input",
+    "rootNamespace":  "MotoVerse.Input",
+    "references":  [
+                       "MotoVerse.Contracts",
+                       "Unity.InputSystem",
+                       "Unity.Mathematics"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  false,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}

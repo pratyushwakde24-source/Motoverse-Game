@@ -1,0 +1,27 @@
+{
+    "name":  "MotoVerse.UI",
+    "rootNamespace":  "MotoVerse.UI",
+    "references":  [
+                       "MotoVerse.Contracts",
+                       "MotoVerse.Input"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  false,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}

@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35b468d0c82203d4e9f409164b9c346b, type: 3}
+  m_Name: RiderPostureConfigSO
+  m_EditorClassIdentifier: MotoVerse.RiderIK::MotoVerse.RiderIK.RiderPostureConfigSO
+  archetype: 1
+  pelvisSeatLocalPos: {x: 0, y: 0.84, z: -0.14}
+  baseTorsoPitchDeg: 18
+  tuckTorsoPitchDeg: 38
+  pelvisTuckLocalOffset: {x: 0, y: -0.05, z: -0.08}
+  hangStartDeg: 12
+  hangFullDeg: 45
+  maxHipOffsetM: 0.15
+  maxCounterRollDeg: 12
+  maxKneeFlareM: 0.24
+  maxKneeDropM: 0.1
+  hangTuckAttenuation: 0.35
+  hangSmoothTimeSec: 0.13
+  autoTuckStartSpeedMs: 25
+  autoTuckFullSpeedMs: 50
+  autoTuckMaxLeanDeg: 12
+  tuckSmoothTimeSec: 0.16
+  elbowTuckInwardM: 0.09
+  lookTimeBaseSec: 1.5
+  lookTimeMaxSec: 2.5
+  lookSpeedGain: 0.02
+  apexYawGain: 0.85
+  minLookDistanceM: 6
+  lookEyeHeightM: 1.32
+  maxNeckYawDeg: 55
+  maxNeckPitchDeg: 25
+  maxNeckRollDeg: 15
+  headSmoothTimeSec: 0.1
+  dabFullSpeedMs: 1.67
+  dabStartSpeedMs: 2.78
+  dabGroundDropM: 0.18
+  dabOutwardOffsetM: 0.14
