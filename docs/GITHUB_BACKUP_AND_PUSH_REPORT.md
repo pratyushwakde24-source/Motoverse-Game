@@ -1,11 +1,26 @@
 # MOTO-VERSE GitHub Backup and Push Report
 
-> Generated: 2026-12-01T01:56–02:05 IST  
-> Engineer: Antigravity (Senior Git / Unity Release Engineer role)
+> Updated: 2026-12-01T11:46 IST (Post-Integration Release Backup)  
+> Engineer: Antigravity (Senior Git Release Engineer role)
 
 ---
 
-## Repository Details
+## Latest Release Backup Summary (Post-Integration of Agents A–F)
+
+| Field | Value |
+|---|---|
+| **Repository URL** | https://github.com/pratyushwakde24-source/Motoverse-Game.git |
+| **Branch** | `main` |
+| **Pre-Push Divergence Check** | `0` behind `origin/main`, fast-forward compatible (`origin/main` = `7e44699`) |
+| **Integrated Workstream Commits** | `c75a389` + `35611e9` (Agent C), `a7e2497` (Agent B), `911d317` (Agent A), `b9a6c89` (Agent D), `bc562d2` (Agent E), `b020d32` (Agent F), `1016520` (Status Ledger) |
+| **EditMode NUnit Suite** | **49 / 49 Passed** (`0` failed, `0` skipped, `E:\Unity\Temp\final_editmode.xml`) |
+| **PlayMode NUnit Suite** | **4 / 4 Passed** (`0` failed, `0` skipped, `E:\Unity\Temp\final_playmode.xml`) |
+| **Greybox Scenes Built** | `City_Greybox.unity`, `Mountain_Greybox.unity`, `RacingCircuit_Greybox.unity` (`EXIT=0`) |
+| **Push Mode** | Standard fast-forward push (`git push origin main`); **no force-push**, **no rebase/reset** |
+
+---
+
+## Initial Backup Repository Details (Historical)
 
 | Field | Value |
 |-------|-------|
