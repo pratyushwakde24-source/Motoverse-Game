@@ -62,7 +62,7 @@
 
 ## 5. Pending Integration, Follow-Ups & Blockers
 
-- **Pending Integration:** None — all 6 parallel workstreams are integrated and verified on `main`.
+- **Pending Integration:** None — all 6 parallel workstreams (`7011593`) and Milestone 3 Production 3D Motorcycle & Rider (`HeroBike_Sport01`, `Rider_Sport01`, 16 PBR textures, 12 URP materials, 6 animations + Humanoid Avatar, `QualityTierConfigSO.asset`, and `TestTrack_Greybox.unity` integration) are verified on `main` (`53 / 53` EditMode, `4 / 4` PlayMode). See [MILESTONE_3_ASSET_PRODUCTION_REPORT.md](file:///E:/MOTO-VERSE/docs/MILESTONE_3_ASSET_PRODUCTION_REPORT.md).
 - **Follow-Up Wiring (Next Phase):**
   - Split `RearWheel_Hub` (suspension) vs `RearWheel_Spin` (rotation) on production Hero Bike #1 prefab per [VEHICLE_VISUAL_INTEGRATION_SPEC.md](file:///E:/MOTO-VERSE/docs/specs/VEHICLE_VISUAL_INTEGRATION_SPEC.md) & [ASSET_SPORTBIKE_SPEC.md](file:///E:/MOTO-VERSE/docs/specs/ASSET_SPORTBIKE_SPEC.md).
   - Create `QualityTierConfigSO`, `WeatherProfileSO`, `TrafficSpawnConfigSO`, and `MotorcycleAudioConfigSO` `.asset` instances when wiring production scenes.

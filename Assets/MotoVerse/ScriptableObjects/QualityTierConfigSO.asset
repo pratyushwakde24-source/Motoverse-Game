@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d358b683e11b87340aa2d0d8eece1325, type: 3}
+  m_Name: QualityTierConfigSO
+  m_EditorClassIdentifier: MotoVerse.Rendering::MotoVerse.Rendering.QualityTierConfigSO
+  mobileLow:
+    tier: 0
+    renderScale: 0.75
+    msaaSampleCount: 1
+    shadowDistance: 40
+    shadowCascadeCount: 1
+    lodBias: 0.65
+    targetFrameRate: 30
+    maxDrawCalls: 250
+    vramBudgetMb: 512
+  mobileHigh:
+    tier: 1
+    renderScale: 0.85
+    msaaSampleCount: 2
+    shadowDistance: 70
+    shadowCascadeCount: 2
+    lodBias: 0.9
+    targetFrameRate: 60
+    maxDrawCalls: 350
+    vramBudgetMb: 1024
+  desktopMedium:
+    tier: 2
+    renderScale: 1
+    msaaSampleCount: 2
+    shadowDistance: 120
+    shadowCascadeCount: 3
+    lodBias: 1
+    targetFrameRate: 60
+    maxDrawCalls: 1200
+    vramBudgetMb: 2048
+  desktopUltra:
+    tier: 3
+    renderScale: 1
+    msaaSampleCount: 4
+    shadowDistance: 200
+    shadowCascadeCount: 4
+    lodBias: 1.5
+    targetFrameRate: 120
+    maxDrawCalls: 2000
+    vramBudgetMb: 4096
