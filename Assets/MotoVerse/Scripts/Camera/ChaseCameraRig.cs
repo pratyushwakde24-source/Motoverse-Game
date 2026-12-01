@@ -23,24 +23,25 @@ namespace MotoVerse.Camera
         private float _currentRollDeg;
         private float _currentYawDeg;
         private float _currentApexYawDeg;
+        private float _lastLeanDeg;
+        private int _lateUpdateCount;
         private bool _initialized;
+
+        public float DebugRollDeg => _currentRollDeg;
+        public float DebugFovDeg => _currentFov;
+        public int DebugLateUpdateCount => _lateUpdateCount;
+        public float DebugLastLean => _lastLeanDeg;
+        public float DebugRollScale => config != null ? config.rollFollowScale : 0f;
+        public int DebugPhysicsId => _physicsState is Object obj ? obj.GetInstanceID() : 0;
 
         private void Awake()
         {
-            if (physicsStateBehaviour is IMotorcyclePhysicsState state)
-            {
-                _physicsState = state;
-            }
-
-            if (chaseCamera != null)
-            {
-                if (followComponent == null) followComponent = chaseCamera.GetComponent<CinemachineFollow>();
-                if (aimComponent == null) aimComponent = chaseCamera.GetComponent<CinemachineRotationComposer>();
-            }
+            ResolveReferences();
         }
 
         private void Start()
         {
+            ResolveReferences();
             if (config != null)
             {
                 _currentFov = config.baseFovDeg;
@@ -60,6 +61,58 @@ namespace MotoVerse.Camera
             chaseCamera = cam;
             followComponent = follow;
             followTargetProxy = proxy;
+            if (chaseCamera != null && aimComponent == null)
+            {
+                aimComponent = chaseCamera.GetComponent<CinemachineRotationComposer>();
+            }
+            if (config != null && _currentFov <= 0f)
+            {
+                _currentFov = config.baseFovDeg;
+            }
+            _initialized = false;
+        }
+
+        private void ResolveReferences()
+        {
+            if (_physicsState == null && physicsStateBehaviour is IMotorcyclePhysicsState wiredState)
+            {
+                _physicsState = wiredState;
+            }
+
+            if (_physicsState == null)
+            {
+                _physicsState = GetComponentInParent<IMotorcyclePhysicsState>();
+            }
+
+            if (_physicsState == null)
+            {
+                MonoBehaviour[] behaviours = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
+                for (int i = 0; i < behaviours.Length; i++)
+                {
+                    if (behaviours[i] is IMotorcyclePhysicsState foundState)
+                    {
+                        _physicsState = foundState;
+                        physicsStateBehaviour = behaviours[i];
+                        break;
+                    }
+                }
+            }
+
+            if (chaseCamera == null)
+            {
+                chaseCamera = GetComponent<CinemachineCamera>();
+                if (chaseCamera == null)
+                {
+                    chaseCamera = FindFirstObjectByType<CinemachineCamera>();
+                }
+            }
+
+            if (chaseCamera != null)
+            {
+                if (followComponent == null) followComponent = chaseCamera.GetComponent<CinemachineFollow>();
+                if (aimComponent == null) aimComponent = chaseCamera.GetComponent<CinemachineRotationComposer>();
+                if (followTargetProxy == null) followTargetProxy = chaseCamera.Target.TrackingTarget;
+            }
         }
 
         private void SnapToBike()
@@ -87,10 +140,16 @@ namespace MotoVerse.Camera
             if (!_initialized)
             {
                 SnapToBike();
+                if (_currentFov <= 0f)
+                {
+                    _currentFov = config.baseFovDeg;
+                }
             }
 
-            float dt = Time.deltaTime;
+            _lateUpdateCount++;
+            float dt = Mathf.Max(Time.deltaTime, 0f);
             BikeTelemetrySnapshot snap = _physicsState.Current;
+            _lastLeanDeg = snap.LeanAngleDeg;
 
             // Smooth yaw tracking + corner apex look-ahead
             Quaternion bikeRot = _physicsState.WorldRotation;
