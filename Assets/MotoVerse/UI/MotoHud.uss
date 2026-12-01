@@ -280,3 +280,65 @@
     border-width: 2px;
     -unity-font-style: bold;
 }
+
+/* ============================================================================
+ * Responsive Layout Profiles (HudResponsiveLayoutMath)
+ * ========================================================================== */
+
+.layout-desktop {
+    padding: 24px;
+}
+
+.layout-ultrawide {
+    padding: 24px 64px;
+}
+
+.layout-ultrawide .telemetry-cluster {
+    right: 64px;
+    bottom: 24px;
+}
+
+/* Mobile Landscape: compact bottom-center telemetry cluster, leaving left/right 20% clear for touch controls */
+.layout-mobile-landscape {
+    padding: 12px 20%;
+}
+
+.layout-mobile-landscape .telemetry-cluster {
+    left: 50%;
+    right: auto;
+    bottom: 12px;
+    width: 220px;
+    padding: 10px;
+    translate: -50% 0;
+    transform-origin: center bottom;
+}
+
+.layout-mobile-landscape .tach-container {
+    width: 180px;
+    height: 150px;
+}
+
+.layout-mobile-landscape .speed-value {
+    font-size: 40px;
+}
+
+.layout-mobile-landscape .gear-value {
+    font-size: 28px;
+}
+
+/* Mobile Portrait: vertical stack with safe-area top clearance */
+.layout-mobile-portrait {
+    padding: 48px 16px 24px 16px;
+}
+
+.layout-mobile-portrait .telemetry-cluster {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    align-self: center;
+    width: 100%;
+    max-width: 320px;
+    margin-top: auto;
+    transform-origin: center bottom;
+}

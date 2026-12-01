@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:mv="MotoVerse.UI">
     <Style src="project://database/Assets/MotoVerse/UI/MotoHud.uss" />
 
-    <ui:VisualElement name="hud-root" class="hud-root hud-scale-100 cb-none" picking-mode="Ignore">
+    <ui:VisualElement name="hud-root" class="hud-root hud-scale-100 cb-none layout-desktop" picking-mode="Ignore">
 
         <ui:VisualElement name="top-left-cluster" class="top-left-cluster" picking-mode="Ignore">
             <ui:Button name="debug-toggle-btn" class="debug-toggle-btn" focusable="true" />

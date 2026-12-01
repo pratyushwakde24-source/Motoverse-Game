@@ -23,6 +23,9 @@ namespace MotoVerse.UI
         private static readonly string[] SpeedStrings = new string[MaxSpeedLookup + 1];
         private static readonly string[] GearStrings = { "N", "1", "2", "3", "4", "5", "6" };
         private static readonly string[] RpmStepStrings = new string[MaxRpmBuckets + 1];
+        private static readonly string[] AbsPillStrings = { "○ ABS", "● ABS", "▲ ABS" };
+        private static readonly string[] TcsPillStrings = { "○ TCS", "● TCS", "▲ TCS" };
+        private static readonly string[] EbsPillStrings = { "○ EBS", "● EBS", "▲ EBS" };
 
         static HudTelemetryMath()
         {
@@ -121,6 +124,39 @@ namespace MotoVerse.UI
             lastRpmBucket = bucket;
             formatted = RpmStepStrings[bucket];
             return true;
+        }
+
+        public static void PopulateAssistPillCache(string[] target, string baseText)
+        {
+            if (target == null || target.Length < 3) return;
+
+            if (string.Equals(baseText, "ABS", StringComparison.Ordinal))
+            {
+                target[0] = AbsPillStrings[0];
+                target[1] = AbsPillStrings[1];
+                target[2] = AbsPillStrings[2];
+                return;
+            }
+
+            if (string.Equals(baseText, "TCS", StringComparison.Ordinal))
+            {
+                target[0] = TcsPillStrings[0];
+                target[1] = TcsPillStrings[1];
+                target[2] = TcsPillStrings[2];
+                return;
+            }
+
+            if (string.Equals(baseText, "EBS", StringComparison.Ordinal))
+            {
+                target[0] = EbsPillStrings[0];
+                target[1] = EbsPillStrings[1];
+                target[2] = EbsPillStrings[2];
+                return;
+            }
+
+            target[0] = $"○ {baseText}";
+            target[1] = $"● {baseText}";
+            target[2] = $"▲ {baseText}";
         }
     }
 }

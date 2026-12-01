@@ -46,6 +46,9 @@ namespace MotoVerse.UI
         private Label _dbgGroundedBadge, _dbgWheelieBadge;
 
         private readonly StringBuilder _dbgSb = new StringBuilder(32);
+        private readonly string[] _absPillTexts = new string[3];
+        private readonly string[] _tcsPillTexts = new string[3];
+        private readonly string[] _ebsPillTexts = new string[3];
 
         private float _smoothedRpmNorm;
         private int _lastSpeedInt = -1;
@@ -58,6 +61,8 @@ namespace MotoVerse.UI
         private float _nextDebugRefreshTime;
         private int _lastGroundedState = -1;
         private int _lastWheelieState = -1;
+        private HudResponsiveProfile _lastProfile;
+        private bool _hasProfile;
         private bool _isBound;
 
         public bool IsDebugPanelVisible => _debugVisible;
@@ -156,6 +161,7 @@ namespace MotoVerse.UI
             _lastAssistMask = -1;
             _lastGroundedState = -1;
             _lastWheelieState = -1;
+            _hasProfile = false;
             _isBound = _hudRoot != null;
         }
 
@@ -200,6 +206,19 @@ namespace MotoVerse.UI
             if (_dbgSlipKey != null) _dbgSlipKey.text = l.slipKey;
             if (_dbgSuspKey != null) _dbgSuspKey.text = l.suspKey;
             if (_dbgFzKey != null) _dbgFzKey.text = l.normalForceKey;
+
+            HudTelemetryMath.PopulateAssistPillCache(_absPillTexts, l.absLabel);
+            HudTelemetryMath.PopulateAssistPillCache(_tcsPillTexts, l.tcsLabel);
+            HudTelemetryMath.PopulateAssistPillCache(_ebsPillTexts, l.ebsLabel);
+        }
+
+        private void ApplyResponsiveProfile(HudResponsiveProfile profile)
+        {
+            if (_hudRoot == null) return;
+            _hudRoot.EnableInClassList(HudResponsiveLayoutMath.GetUssClass(HudResponsiveProfile.Desktop16x9), profile == HudResponsiveProfile.Desktop16x9);
+            _hudRoot.EnableInClassList(HudResponsiveLayoutMath.GetUssClass(HudResponsiveProfile.Ultrawide21x9), profile == HudResponsiveProfile.Ultrawide21x9);
+            _hudRoot.EnableInClassList(HudResponsiveLayoutMath.GetUssClass(HudResponsiveProfile.MobileLandscape), profile == HudResponsiveProfile.MobileLandscape);
+            _hudRoot.EnableInClassList(HudResponsiveLayoutMath.GetUssClass(HudResponsiveProfile.MobilePortrait), profile == HudResponsiveProfile.MobilePortrait);
         }
 
         private void Update()
@@ -212,6 +231,14 @@ namespace MotoVerse.UI
             if (!_isBound || config == null || _physicsState == null)
             {
                 return;
+            }
+
+            HudResponsiveProfile profile = HudResponsiveLayoutMath.ComputeProfile(Screen.width, Screen.height);
+            if (!_hasProfile || profile != _lastProfile)
+            {
+                _lastProfile = profile;
+                _hasProfile = true;
+                ApplyResponsiveProfile(profile);
             }
 
             BikeTelemetrySnapshot snap = _physicsState.Current;
@@ -282,23 +309,19 @@ namespace MotoVerse.UI
             if (mask == _lastAssistMask) return;
             _lastAssistMask = mask;
 
-            ApplyAidPill(_absBadge, config.labels.absLabel, absState);
-            ApplyAidPill(_tcsBadge, config.labels.tcsLabel, tcsState);
-            ApplyAidPill(_ebsBadge, config.labels.ebsLabel, ebsState);
+            ApplyAidPill(_absBadge, _absPillTexts, absState);
+            ApplyAidPill(_tcsBadge, _tcsPillTexts, tcsState);
+            ApplyAidPill(_ebsBadge, _ebsPillTexts, ebsState);
         }
 
-        private static void ApplyAidPill(Label pill, string baseText, int state)
+        private static void ApplyAidPill(Label pill, string[] cachedTexts, int state)
         {
             if (pill == null) return;
             pill.EnableInClassList("assist-pill--off", state == 0);
             pill.EnableInClassList("assist-pill--armed", state == 1);
             pill.EnableInClassList("assist-pill--intervening", state == 2);
-            pill.text = state switch
-            {
-                2 => $"▲ {baseText}",
-                1 => $"● {baseText}",
-                _ => $"○ {baseText}"
-            };
+            int idx = state == 2 ? 2 : (state == 1 ? 1 : 0);
+            pill.text = cachedTexts[idx];
         }
 
         private void UpdateDebugPanel(in BikeTelemetrySnapshot snap)
