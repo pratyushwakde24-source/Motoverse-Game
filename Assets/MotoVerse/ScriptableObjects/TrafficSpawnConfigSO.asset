@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11bb0d24ede4f54409027a311518ae2f, type: 3}
+  m_Name: TrafficSpawnConfigSO
+  m_EditorClassIdentifier: MotoVerse.Traffic::MotoVerse.Traffic.TrafficSpawnConfigSO
+  maxActiveAgents: 64
+  spatialCellSizeM: 25
+  spatialBucketCount: 128
+  kinematicLodDistanceM: 150
+  simplifiedLodDistanceM: 350
+  defaultTargetSpeedMs: 16.67
+  idmMinGapM: 2.5
+  idmTimeHeadwayS: 1.5
+  idmMaxAccelMs2: 2.2
+  idmComfortableDecelMs2: 3.5
+  frameBudgetMs: 2

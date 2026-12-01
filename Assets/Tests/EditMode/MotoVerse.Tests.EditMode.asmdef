@@ -17,7 +17,8 @@
                        "MotoVerse.Persistence",
                        "MotoVerse.Garage",
                        "Unity.Mathematics",
-                       "Unity.Collections"
+                       "Unity.Collections",
+                       "Unity.Splines"
                    ],
     "includePlatforms":  [
                              "Editor"

@@ -62,7 +62,7 @@
 
 ## 5. Pending Integration, Follow-Ups & Blockers
 
-- **Pending Integration:** None — all 6 parallel workstreams (`7011593`) and Milestone 3 Production 3D Motorcycle & Rider (`HeroBike_Sport01`, `Rider_Sport01`, 16 PBR textures, 12 URP materials, 6 animations + Humanoid Avatar, `QualityTierConfigSO.asset`, and `TestTrack_Greybox.unity` integration) are verified on `main` (`53 / 53` EditMode, `4 / 4` PlayMode). See [MILESTONE_3_ASSET_PRODUCTION_REPORT.md](file:///E:/MOTO-VERSE/docs/MILESTONE_3_ASSET_PRODUCTION_REPORT.md).
+- **Pending Integration:** None — Milestone 1–3 (`1fbd249`) and Milestone 4.1 Production City Environment (`City_Production.unity`, City PBR textures/materials/prefabs, `CityTrafficSignalController`, `CityTrafficVisualPool`, `CityRouteCheckpointSystem`, `57 / 57` EditMode, `2 / 2` City PlayMode, `4 / 4` Bike PlayMode isolated) are verified on `main`. See [MILESTONE_4_CITY_ENVIRONMENT_REPORT.md](file:///E:/MOTO-VERSE/docs/MILESTONE_4_CITY_ENVIRONMENT_REPORT.md).
 - **Follow-Up Wiring (Next Phase):**
   - Split `RearWheel_Hub` (suspension) vs `RearWheel_Spin` (rotation) on production Hero Bike #1 prefab per [VEHICLE_VISUAL_INTEGRATION_SPEC.md](file:///E:/MOTO-VERSE/docs/specs/VEHICLE_VISUAL_INTEGRATION_SPEC.md) & [ASSET_SPORTBIKE_SPEC.md](file:///E:/MOTO-VERSE/docs/specs/ASSET_SPORTBIKE_SPEC.md).
   - Create `QualityTierConfigSO`, `WeatherProfileSO`, `TrafficSpawnConfigSO`, and `MotorcycleAudioConfigSO` `.asset` instances when wiring production scenes.
