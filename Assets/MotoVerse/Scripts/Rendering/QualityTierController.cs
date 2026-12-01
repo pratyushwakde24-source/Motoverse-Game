@@ -19,6 +19,10 @@ namespace MotoVerse.Rendering
 
         private QualityTier _baselineTier;
         private bool _initialized;
+        private int _prevTargetFrameRate;
+        private int _prevVSyncCount;
+        private float _prevLodBias;
+        private bool _hasSavedGlobals;
 
         public QualityTier ActiveTier { get; private set; }
         public QualityTier BaselineTier => _baselineTier;
@@ -28,9 +32,24 @@ namespace MotoVerse.Rendering
 
         private void Awake()
         {
+            _prevTargetFrameRate = Application.targetFrameRate;
+            _prevVSyncCount = QualitySettings.vSyncCount;
+            _prevLodBias = QualitySettings.lodBias;
+            _hasSavedGlobals = true;
+
             QualityTier initial = Application.isMobilePlatform ? defaultMobileTier : defaultDesktopTier;
             _baselineTier = initial;
             ApplyTier(initial);
+        }
+
+        private void OnDestroy()
+        {
+            if (_hasSavedGlobals)
+            {
+                Application.targetFrameRate = _prevTargetFrameRate;
+                QualitySettings.vSyncCount = _prevVSyncCount;
+                QualitySettings.lodBias = _prevLodBias;
+            }
         }
 
         public void ApplyTier(QualityTier tier)
